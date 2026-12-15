@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<a class="btn btn-sm btn-outline-secondary mb-4" href="{{ url_for('customer_dashboard') }}">Back to search</a>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <div class="eyebrow mb-2">Local shop</div>
+    <h3 class="card-title mb-3">{{ shop.name }}</h3>
+    <div class="row g-3">
+      <div class="col-md-4"><div class="stat-label">Address</div><div>{{ shop.address }}</div></div>
+      {% if shop.phone %}<div class="col-md-4"><div class="stat-label">Phone</div><div>{{ shop.phone }}</div></div>{% endif %}
+      {% if shop.category %}<div class="col-md-4"><div class="stat-label">Category</div><div>{{ shop.category }}</div></div>{% endif %}
+    </div>
+  </div>
+</div>
+
+<h5 class="mb-3">Available products</h5>
+<div class="table-responsive">
+  <table class="table align-middle">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Stock</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for product in products %}
+      <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.price|money }}</td>
+        <td>{{ product.stock }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
